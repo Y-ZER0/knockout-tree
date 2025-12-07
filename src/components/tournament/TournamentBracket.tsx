@@ -139,7 +139,7 @@ const TournamentBracket = () => {
             
             <div className="mt-3">
               <MatchCard 
-                teams={["CS / CIS", "CYS / AI"]} 
+                teams={["Winner: CS/CIS", "Winner: CYS/AI"]} 
                 roundIndex={1} 
                 matchIndex={0} 
               />
@@ -147,10 +147,9 @@ const TournamentBracket = () => {
             
             <div className="mt-[100px]">
               <MatchCard 
-                teams={["BIT / DS"]} 
+                teams={["Winner: BIT/DS", "BYE"]} 
                 roundIndex={1} 
                 matchIndex={1}
-                isSingleTeam
               />
             </div>
           </div>
