@@ -4,91 +4,149 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
 @layer base {
   :root {
+    /* IEEE CS JU Brand Colors */
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --foreground: 0 0% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 0 0% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover-foreground: 0 0% 7%;
 
-    --primary: 24 100% 50%;
-    --primary-light: 27 100% 58%;
+    /* Primary: Dark Red #6D2E2E */
+    --primary: 0 41% 31%;
     --primary-foreground: 0 0% 100%;
+    
+    /* Primary Light variant */
+    --primary-light: 0 41% 45%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 0%;
+    /* Secondary: Orange #FAA41A */
+    --secondary: 39 96% 54%;
+    --secondary-foreground: 0 0% 7%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 39 30% 90%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 24 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent: Beige #D8BD82 */
+    --accent: 42 49% 68%;
+    --accent-foreground: 0 0% 7%;
 
-    --destructive: 0 84.2% 60.2%;
+    /* Blue accent #1C75BC */
+    --blue-accent: 205 74% 42%;
+
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 24 100% 50%;
+    --ring: 0 41% 31%;
 
     --radius: 0.875rem;
 
-    /* Tournament specific */
-    --gradient-primary: linear-gradient(90deg, hsl(24 100% 50%), hsl(27 100% 58%));
-    --gradient-glow: 0 0 40px hsl(24 100% 50% / 0.3);
-    --glass-bg: hsl(0 0% 100% / 0.9);
-    --glass-border: hsl(0 0% 0% / 0.06);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.08);
-    --shadow-hover: 0 12px 40px hsl(24 100% 50% / 0.2);
+    /* Brand Gradients */
+    --gradient-dark: linear-gradient(135deg, #6D2E2E, #2C1818);
+    --gradient-light: linear-gradient(135deg, #FAA41A, #FFD883);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    
+    /* Shadows */
+    --shadow-card: 0 8px 24px rgba(109, 46, 46, 0.12);
+    --shadow-glow: 0 0 40px rgba(250, 164, 26, 0.3);
   }
 
   .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 24 100% 50%;
-    --primary-light: 27 100% 58%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 39 96% 54%;
+    --primary-foreground: 0 0% 7%;
+    
+    --primary-light: 42 100% 70%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 41% 31%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 24 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 42 49% 68%;
+    --accent-foreground: 0 0% 7%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 24 100% 50%;
-
-    --glass-bg: hsl(0 0% 10% / 0.9);
-    --glass-border: hsl(0 0% 100% / 0.1);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.3);
+    --ring: 39 96% 54%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
   }
 
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)), #FFD883);
+  }
+
+  .team-card {
+    @apply bg-card rounded-[14px] border border-border overflow-hidden;
+    box-shadow: 0 4px 16px rgba(109, 46, 46, 0.08);
+    transition: all 0.2s ease;
+  }
+
+  .team-card:hover {
+    box-shadow: 0 8px 24px rgba(250, 164, 26, 0.15);
+  }
+
+  .match-card {
+    @apply bg-card/95 rounded-[14px] border border-border relative overflow-hidden;
+    box-shadow: 0 6px 20px rgba(109, 46, 46, 0.08);
+  }
+
+  .match-card::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1;
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+
+  .match-card:hover {
+    box-shadow: 0 10px 30px rgba(250, 164, 26, 0.18);
+  }
+
+  .final-card {
+    @apply text-primary-foreground rounded-[14px];
+    background: linear-gradient(135deg, hsl(var(--primary)), #2C1818);
+    box-shadow: 0 0 40px rgba(109, 46, 46, 0.25);
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 30px rgba(250, 164, 26, 0.2);
+  }
+}
   body {
-    @apply bg-background text-foreground font-inter antialiased;
+    @apply bg-background text-foreground font-montserrat antialiased;
   }
 }
 

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ieeeCupLogo from "@/assets/ieee-cup-logo.png";
 
 interface FinalCardProps {
   delay?: number;
@@ -18,13 +19,18 @@ const FinalCard = ({ delay = 0.5 }: FinalCardProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: delay + 0.2, duration: 0.4 }}
         >
-          <div className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 mb-1">
+          <div className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-90 mb-1 font-montserrat">
             Championship
           </div>
-          <div className="text-xl font-poppins font-bold mb-1">
-            🏆 FINAL
+          <img 
+            src={ieeeCupLogo} 
+            alt="Trophy" 
+            className="h-10 mx-auto mb-1 brightness-0 invert"
+          />
+          <div className="text-lg font-montserrat font-bold mb-1">
+            FINAL
           </div>
-          <div className="text-xs font-medium opacity-90">
+          <div className="text-xs font-medium opacity-90 font-montserrat">
             Winner Takes All
           </div>
         </motion.div>
