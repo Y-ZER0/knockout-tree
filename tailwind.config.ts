@@ -14,8 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        inter: ["Inter", "system-ui", "sans-serif"],
-        poppins: ["Poppins", "system-ui", "sans-serif"],
+        montserrat: ["Montserrat", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,6 +51,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        blue: {
+          accent: "hsl(var(--blue-accent))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -69,11 +71,11 @@ export default {
         },
         "pulse-glow": {
           "0%, 100%": { 
-            boxShadow: "0 0 40px hsl(24 100% 50% / 0.3)",
+            boxShadow: "0 0 40px rgba(250, 164, 26, 0.3)",
             transform: "scale(1)"
           },
           "50%": { 
-            boxShadow: "0 0 80px hsl(24 100% 50% / 0.5)",
+            boxShadow: "0 0 80px rgba(250, 164, 26, 0.5)",
             transform: "scale(1.02)"
           },
         },

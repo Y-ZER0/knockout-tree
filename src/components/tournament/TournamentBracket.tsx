@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import TeamCard from "./TeamCard";
 import MatchCard from "./MatchCard";
 import FinalCard from "./FinalCard";
+import ieeeCupLogo from "@/assets/ieee-cup-logo.png";
 
 const teams = ["CS", "CIS", "CYS", "AI", "BIT", "DS"];
 
@@ -9,27 +10,35 @@ const TournamentBracket = () => {
   return (
     <div className="min-h-screen bg-background p-4 md:p-8 overflow-x-auto">
       {/* Background subtle pattern */}
-      <div className="fixed inset-0 opacity-[0.015] pointer-events-none">
+      <div className="fixed inset-0 opacity-[0.02] pointer-events-none">
         <div 
           className="w-full h-full"
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--foreground)) 1px, transparent 0)`,
-            backgroundSize: "32px 32px"
+            backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)`,
+            backgroundSize: "40px 40px"
           }}
         />
       </div>
 
-      {/* Header */}
+      {/* Header with Logo */}
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="text-center mb-6"
+        className="text-center mb-8"
       >
-        <h1 className="text-3xl md:text-4xl font-poppins font-bold text-foreground mb-2">
+        <motion.img 
+          src={ieeeCupLogo} 
+          alt="ITEEE CUP III Logo" 
+          className="h-20 md:h-24 mx-auto mb-3"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        />
+        <h1 className="text-2xl md:text-3xl font-montserrat font-bold text-foreground mb-1">
           Tournament <span className="text-gradient">Bracket</span>
         </h1>
-        <p className="text-muted-foreground text-sm font-medium">
+        <p className="text-muted-foreground text-sm font-medium tracking-wide">
           6 Teams • 3 Rounds • 1 Champion
         </p>
       </motion.div>
@@ -46,7 +55,7 @@ const TournamentBracket = () => {
               transition={{ delay: 0.05 }}
               className="text-center mb-3"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary">
                 Round 1
               </span>
             </motion.div>
@@ -75,8 +84,8 @@ const TournamentBracket = () => {
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 70 380">
               <defs>
                 <linearGradient id="og1" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#FF6A00" />
-                  <stop offset="100%" stopColor="#FF8A2B" />
+                  <stop offset="0%" stopColor="#6D2E2E" />
+                  <stop offset="100%" stopColor="#FAA41A" />
                 </linearGradient>
               </defs>
               {/* Match 1 to Semi 1 */}
@@ -123,7 +132,7 @@ const TournamentBracket = () => {
               transition={{ delay: 0.1 }}
               className="text-center mb-3"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary">
                 Semifinals
               </span>
             </motion.div>
@@ -151,8 +160,8 @@ const TournamentBracket = () => {
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 70 380">
               <defs>
                 <linearGradient id="og2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#FF6A00" />
-                  <stop offset="100%" stopColor="#FF8A2B" />
+                  <stop offset="0%" stopColor="#6D2E2E" />
+                  <stop offset="100%" stopColor="#FAA41A" />
                 </linearGradient>
               </defs>
               {/* Semi 1 to Final */}
@@ -188,7 +197,7 @@ const TournamentBracket = () => {
               transition={{ delay: 0.15 }}
               className="text-center mb-3"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary">
                 Final
               </span>
             </motion.div>
@@ -207,7 +216,7 @@ const TournamentBracket = () => {
         transition={{ delay: 0.8 }}
         className="text-center"
       >
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground font-montserrat">
           Hover over teams to interact
         </p>
       </motion.div>
