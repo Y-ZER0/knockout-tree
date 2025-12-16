@@ -1,0 +1,56 @@
+{
+  "tournament": {
+    "active-tournament": {
+      "rounds": {
+        "round-1": {
+          "match-1": {
+            "team1": "CS",
+            "team2": "CIS",
+            "winner": null
+          },
+          "match-2": {
+            "team1": "CYS",
+            "team2": "AI",
+            "winner": null
+          },
+          "match-3": {
+            "team1": "BIT",
+            "team2": "DS",
+            "winner": null
+          }
+        },
+        "quarterfinals": {
+          "match-1": {
+            "team1": null,
+            "team2": null,
+            "winner": null
+          },
+          "match-2": {
+            "team1": null,
+            "team2": null,
+            "winner": null
+          }
+        },
+        "semifinals": {
+          "match-1": {
+            "team1": null,
+            "team2": null,
+            "winner": null
+          },
+          "match-2": {
+            "team1": null,
+            "team2": null,
+            "winner": null
+          }
+        },
+        "final": {
+          "match-1": {
+            "team1": null,
+            "team2": null,
+            "winner": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,209 +1,142 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
-
 @layer base {
   :root {
-    /* IEEE CS JU Brand Colors */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 7%;
+    --background: 20 15% 8%;
+    --foreground: 40 30% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card: 20 20% 12%;
+    --card-foreground: 40 30% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover: 20 20% 12%;
+    --popover-foreground: 40 30% 95%;
 
-    /* Primary: Dark Red #6D2E2E */
-    --primary: 0 41% 31%;
-    --primary-foreground: 0 0% 100%;
-    
-    /* Primary Light variant */
-    --primary-light: 0 41% 45%;
+    --primary: 0 45% 35%;
+    --primary-foreground: 40 30% 95%;
 
-    /* Secondary: Orange #FAA41A */
-    --secondary: 39 96% 54%;
-    --secondary-foreground: 0 0% 7%;
+    --secondary: 38 95% 54%;
+    --secondary-foreground: 20 15% 8%;
 
-    --muted: 39 30% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 30 10% 60%;
 
-    /* Accent: Beige #D8BD82 */
-    --accent: 42 49% 68%;
-    --accent-foreground: 0 0% 7%;
-
-    /* Blue accent #1C75BC */
-    --blue-accent: 205 74% 42%;
+    --accent: 38 80% 65%;
+    --accent-foreground: 20 15% 8%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 40 30% 95%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 41% 31%;
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 38 95% 54%;
 
-    --radius: 0.875rem;
+    --radius: 0.75rem;
 
-    /* Brand Gradients */
-    --gradient-dark: linear-gradient(135deg, #6D2E2E, #2C1818);
-    --gradient-light: linear-gradient(135deg, #FAA41A, #FFD883);
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
-    
-    /* Shadows */
-    --shadow-card: 0 8px 24px rgba(109, 46, 46, 0.12);
-    --shadow-glow: 0 0 40px rgba(250, 164, 26, 0.3);
+    /* Tournament specific colors */
+    --tournament-maroon: 0 45% 30%;
+    --tournament-gold: 38 95% 54%;
+    --tournament-gold-light: 42 100% 75%;
+    --connector-default: 20 15% 25%;
+    --connector-active: 38 95% 54%;
   }
 
   .dark {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 95%;
+    --background: 20 15% 8%;
+    --foreground: 40 30% 95%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
+    --card: 20 20% 12%;
+    --card-foreground: 40 30% 95%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 20 20% 12%;
+    --popover-foreground: 40 30% 95%;
 
-    --primary: 39 96% 54%;
-    --primary-foreground: 0 0% 7%;
-    
-    --primary-light: 42 100% 70%;
+    --primary: 0 45% 35%;
+    --primary-foreground: 40 30% 95%;
 
-    --secondary: 0 41% 31%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 38 95% 54%;
+    --secondary-foreground: 20 15% 8%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 30 10% 60%;
 
-    --accent: 42 49% 68%;
-    --accent-foreground: 0 0% 7%;
+    --accent: 38 80% 65%;
+    --accent-foreground: 20 15% 8%;
 
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 30% 95%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 39 96% 54%;
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 38 95% 54%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat;
+  }
 }
 
 @layer components {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
-  }
-
-  .gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
-  }
-
-  .gradient-secondary {
-    background: linear-gradient(135deg, hsl(var(--secondary)), #FFD883);
-  }
-
-  .team-card {
-    @apply bg-card rounded-[14px] border border-border overflow-hidden;
-    box-shadow: 0 4px 16px rgba(109, 46, 46, 0.08);
-    transition: all 0.2s ease;
-  }
-
-  .team-card:hover {
-    box-shadow: 0 8px 24px rgba(250, 164, 26, 0.15);
-  }
-
   .match-card {
-    @apply bg-card/95 rounded-[14px] border border-border relative overflow-hidden;
-    box-shadow: 0 6px 20px rgba(109, 46, 46, 0.08);
-  }
-
-  .match-card::before {
-    content: '';
-    @apply absolute left-0 top-0 bottom-0 w-1;
-    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--secondary)));
-  }
-
-  .match-card:hover {
-    box-shadow: 0 10px 30px rgba(250, 164, 26, 0.18);
+    @apply bg-card/80 backdrop-blur-sm rounded-xl border border-border/50 shadow-lg;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
 
   .final-card {
-    @apply text-primary-foreground rounded-[14px];
-    background: linear-gradient(135deg, hsl(var(--primary)), #2C1818);
-    box-shadow: 0 0 40px rgba(109, 46, 46, 0.25);
+    @apply bg-gradient-to-br from-primary to-primary/80 rounded-2xl border-2 border-secondary shadow-2xl text-primary-foreground;
+    box-shadow: 0 0 40px hsl(var(--secondary) / 0.2),
+      0 10px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .team-card {
+    @apply bg-card/90 backdrop-blur-sm rounded-xl border border-border/30 shadow-md transition-all duration-300;
+  }
+
+  .team-card:hover {
+    @apply border-secondary/50;
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.15);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-r from-secondary to-accent;
   }
 
   .hover-glow:hover {
-    box-shadow: 0 0 30px rgba(250, 164, 26, 0.2);
+    box-shadow: 0 0 25px hsl(var(--secondary) / 0.2);
   }
-}
-  body {
-    @apply bg-background text-foreground font-montserrat antialiased;
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 30px hsl(var(--secondary) / 0.2),
+        0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 50px hsl(var(--secondary) / 0.35),
+        0 10px 40px rgba(0, 0, 0, 0.4);
+    }
   }
 }
 
 @layer utilities {
-  .glass-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-card);
-  }
-
-  .gradient-primary {
-    background: var(--gradient-primary);
-  }
-
-  .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .glow-primary {
-    box-shadow: var(--gradient-glow);
-  }
-
-  .hover-glow:hover {
-    box-shadow: var(--shadow-hover);
-  }
-}
-
-@layer components {
-  .team-card {
-    @apply glass-card rounded-[var(--radius)] overflow-hidden transition-all duration-200;
-  }
-
-  .team-card:hover {
-    transform: scale(1.03);
-    box-shadow: var(--shadow-hover);
-  }
-
-  .match-card {
-    @apply glass-card rounded-[var(--radius)] relative overflow-hidden;
-  }
-
-  .match-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    background: var(--gradient-primary);
-  }
-
-  .final-card {
-    @apply gradient-primary rounded-[var(--radius)] text-primary-foreground;
-    box-shadow: 0 0 60px hsl(24 100% 50% / 0.25);
+  .font-montserrat {
+    font-family: "Montserrat", sans-serif;
   }
 }

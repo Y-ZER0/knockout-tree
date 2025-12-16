@@ -1,13 +1,21 @@
+// src/components/MatchCard.tsx
 import { motion } from "framer-motion";
 
 interface MatchCardProps {
-  teams: string[];
+  teams: (string | null)[];
   roundIndex: number;
   matchIndex: number;
   isSingleTeam?: boolean;
+  winner?: string | null;
 }
 
-const MatchCard = ({ teams, roundIndex, matchIndex, isSingleTeam = false }: MatchCardProps) => {
+const MatchCard = ({
+  teams,
+  roundIndex,
+  matchIndex,
+  isSingleTeam = false,
+  winner = null,
+}: MatchCardProps) => {
   const delay = 0.3 + matchIndex * 0.1;
 
   return (
@@ -20,25 +28,63 @@ const MatchCard = ({ teams, roundIndex, matchIndex, isSingleTeam = false }: Matc
     >
       <div className="pl-3">
         <div className="text-[10px] font-bold text-secondary uppercase tracking-wider mb-2 font-montserrat">
-          {isSingleTeam ? "Bye Round" : `Semifinal ${matchIndex + 1}`}
+          {isSingleTeam ? "Bye Round" : `Match ${matchIndex + 1}`}
         </div>
-        
+
         <div className="space-y-2">
-          {teams.map((team, idx) => (
-            <div key={idx} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-accent flex items-center justify-center">
-                  <span className="text-[8px] font-bold text-primary">
-                    W
+          {teams.map((team, idx) =>
+            team ? (
+              <div
+                key={idx}
+                className={`flex items-center justify-between p-2 rounded-lg transition-all ${
+                  winner === team
+                    ? "bg-secondary/20 border-2 border-secondary"
+                    : "bg-transparent"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`w-5 h-5 rounded-full flex items-center justify-center ${
+                      winner === team ? "bg-secondary" : "bg-accent"
+                    }`}
+                  >
+                    <span
+                      className={`text-[8px] font-bold ${
+                        winner === team
+                          ? "text-secondary-foreground"
+                          : "text-primary"
+                      }`}
+                    >
+                      {winner === team ? "✓" : team.charAt(0)}
+                    </span>
+                  </div>
+                  <span
+                    className={`text-xs font-medium font-montserrat ${
+                      winner === team
+                        ? "text-secondary font-bold"
+                        : "text-foreground"
+                    }`}
+                  >
+                    {team}
                   </span>
                 </div>
-                <span className="text-xs font-medium text-foreground font-montserrat">
-                  {team}
-                </span>
+                {winner === team && (
+                  <span className="text-xs font-bold text-secondary">WIN</span>
+                )}
               </div>
-              <span className="text-xs font-bold text-muted-foreground">—</span>
-            </div>
-          ))}
+            ) : (
+              // Placeholder for an empty team slot
+              <div
+                key={idx}
+                className="flex items-center justify-between p-2 rounded-lg animate-pulse"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="w-5 h-5 rounded-full bg-muted"></div>
+                  <div className="h-4 w-24 bg-muted rounded"></div>
+                </div>
+              </div>
+            )
+          )}
         </div>
       </div>
     </motion.div>
